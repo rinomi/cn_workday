@@ -1,0 +1,35 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "today": {
+        "default": "mdi:briefcase-off-outline",
+        "state": {
+          "on": "mdi:briefcase-outline",
+          "off": "mdi:beach"
+        }
+      },
+      "tomorrow": {
+        "default": "mdi:briefcase-off-outline",
+        "state": {
+          "on": "mdi:briefcase-clock-outline",
+          "off": "mdi:beach"
+        }
+      }
+    },
+    "calendar": {
+      "holidays": {
+        "default": "mdi:calendar-star"
+      }
+    },
+    "sensor": {
+      "next_holiday": {
+        "default": "mdi:calendar-star"
+      }
+    }
+  },
+  "services": {
+    "check_date": {
+      "service": "mdi:calendar-search"
+    }
+  }
+}

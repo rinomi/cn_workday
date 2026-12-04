@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "中国工作日",
+        "description": "按 timor.tech 提供的国务院放假安排（含调休补班）判断中国大陆工作日。\n\n将创建：\n- `binary_sensor.cn_workday_today`：今天是工作日时为「开」\n- `calendar.cn_workday_holidays`：放假与调休补班日历\n- 服务 `cn_workday.check_date`：查询任意日期，调用方式与 HA 自带 Workday 的 `check_date` 兼容\n\n每 12 小时刷新一次并在本地缓存，断网时继续使用缓存。若某年放假安排尚未公布或无法获取，则按周一至周五判断工作日，并在「修复」中提示。"
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "已配置，只能添加一个实例。"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "today": {
+        "name": "今天是工作日"
+      },
+      "tomorrow": {
+        "name": "明天是工作日"
+      }
+    },
+    "calendar": {
+      "holidays": {
+        "name": "节假日与调休"
+      }
+    },
+    "sensor": {
+      "next_holiday": {
+        "name": "下一个假期",
+        "state_attributes": {
+          "start_date": {
+            "name": "开始日期"
+          },
+          "end_date": {
+            "name": "结束日期"
+          },
+          "days": {
+            "name": "放假天数"
+          },
+          "days_until": {
+            "name": "距今天数"
+          }
+        }
+      }
+    }
+  },
+  "issues": {
+    "no_official_data": {
+      "title": "{year} 年放假安排不可用",
+      "description": "无法获取 {year} 年放假安排（{error}）。目前按周一至周五推断工作日，法定节假日和调休补班不会生效。集成每 12 小时重试一次，获取成功后此提示会自动消失。"
+    }
+  },
+  "services": {
+    "check_date": {
+      "name": "查询日期",
+      "description": "返回指定日期是否为工作日、日期类型（工作日 / 周末 / 法定节假日 / 调休补班）及节日名称。",
+      "fields": {
+        "check_date": {
+          "name": "日期",
+          "description": "要查询的日期，默认今天。"
+        }
+      }
+    }
+  }
+}

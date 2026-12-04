@@ -1,0 +1,11 @@
+check_date:
+  target:
+    entity:
+      integration: cn_workday
+      domain: binary_sensor
+  fields:
+    check_date:
+      required: false
+      example: "2026-10-08"
+      selector:
+        date:

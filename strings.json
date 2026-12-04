@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "China Workday",
+        "description": "Determines workdays in mainland China using the public holiday schedule (including adjusted working weekends) from timor.tech.\n\nCreates:\n- `binary_sensor.cn_workday_today`: on when today is a workday\n- `calendar.cn_workday_holidays`: holiday blocks and adjusted working days\n- Service `cn_workday.check_date`: query any date, compatible with Workday's `check_date`\n\nData is refreshed every 12 hours and cached locally. If a year's schedule is unavailable, Monday–Friday are treated as workdays and a repair issue is raised."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured. Only a single configuration is possible."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "today": {
+        "name": "Today is a workday"
+      },
+      "tomorrow": {
+        "name": "Tomorrow is a workday"
+      }
+    },
+    "calendar": {
+      "holidays": {
+        "name": "Holidays and adjusted workdays"
+      }
+    },
+    "sensor": {
+      "next_holiday": {
+        "name": "Next holiday",
+        "state_attributes": {
+          "start_date": {
+            "name": "Start date"
+          },
+          "end_date": {
+            "name": "End date"
+          },
+          "days": {
+            "name": "Days off"
+          },
+          "days_until": {
+            "name": "Days until"
+          }
+        }
+      }
+    }
+  },
+  "issues": {
+    "no_official_data": {
+      "title": "Holiday schedule for {year} unavailable",
+      "description": "The {year} public holiday schedule could not be obtained ({error}). Workdays are currently inferred as Monday–Friday, so statutory holidays and adjusted working weekends are not reflected. The integration retries every 12 hours; this issue clears automatically once data is available."
+    }
+  },
+  "services": {
+    "check_date": {
+      "name": "Check date",
+      "description": "Returns whether a date is a workday, its type (workday / weekend / holiday / adjusted workday) and holiday name.",
+      "fields": {
+        "check_date": {
+          "name": "Date",
+          "description": "Date to check; defaults to today."
+        }
+      }
+    }
+  }
+}
